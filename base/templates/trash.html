@@ -1,0 +1,42 @@
+{% extends 'main.html' %}
+{% block title %}Trash{% endblock %}
+{% block content %}
+
+<div class="page-head">
+    <h1>Trash</h1>
+    {% if tasks %}
+        <form method="post" action="{% url 'tdelete_all' %}"
+              onsubmit="return confirm('Permanently delete everything in the trash? This cannot be undone.');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Empty trash</button>
+        </form>
+    {% endif %}
+</div>
+
+{% for task in tasks %}
+    <article class="card trashed">
+        <div class="card-body">
+            <h2>{{ task.title }}</h2>
+            {% if task.description %}<p>{{ task.description|linebreaksbr }}</p>{% endif %}
+            <small class="meta">Trashed {{ task.updated_at|timesince }} ago</small>
+        </div>
+        <div class="card-actions">
+            <form method="post" action="{% url 'trestore' task.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn">Restore</button>
+            </form>
+            <form method="post" action="{% url 'tdelete' task.pk %}"
+                  onsubmit="return confirm('Permanently delete this task?');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete forever</button>
+            </form>
+        </div>
+    </article>
+{% empty %}
+    <div class="empty">
+        <p>The trash is empty.</p>
+        <a class="btn" href="{% url 'home' %}">Back to tasks</a>
+    </div>
+{% endfor %}
+
+{% endblock %}

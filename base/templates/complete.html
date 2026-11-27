@@ -1,0 +1,35 @@
+{% extends 'main.html' %}
+{% block title %}Completed{% endblock %}
+{% block content %}
+
+<div class="page-head">
+    <h1>Completed</h1>
+</div>
+
+{% for task in tasks %}
+    <article class="card done">
+        <div class="card-body">
+            <h2>{{ task.title }}</h2>
+            {% if task.description %}<p>{{ task.description|linebreaksbr }}</p>{% endif %}
+            <small class="meta">Completed {{ task.updated_at|timesince }} ago</small>
+        </div>
+        <div class="card-actions">
+            <form method="post" action="{% url 'crestore' task.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn">Restore</button>
+            </form>
+            <a class="btn" href="{% url 'update' task.pk %}">Edit</a>
+            <form method="post" action="{% url 'cdelete' task.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+        </div>
+    </article>
+{% empty %}
+    <div class="empty">
+        <p>No completed tasks yet.</p>
+        <a class="btn" href="{% url 'home' %}">Back to tasks</a>
+    </div>
+{% endfor %}
+
+{% endblock %}

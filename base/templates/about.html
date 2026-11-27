@@ -1,0 +1,20 @@
+{% extends 'main.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+
+<div class="page-head">
+    <h1>About</h1>
+</div>
+
+<div class="card prose">
+    <p>A small to-do app built with Python and Django. Every task lives in one table and
+       moves between three states:</p>
+    <ul>
+        <li><strong>Tasks</strong> – things you still need to do. Edit, complete or delete them.</li>
+        <li><strong>Completed</strong> – finished tasks. Restore one if you need to redo it.</li>
+        <li><strong>Trash</strong> – deleted tasks. Restore them, or delete them forever.</li>
+    </ul>
+    <p>Nothing is permanently removed until you do it from the trash.</p>
+</div>
+
+{% endblock %}
